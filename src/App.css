@@ -28,3 +28,109 @@
 .dashboard-content {
   width: 100%;
 }
+
+.config-section {
+  width: 100%;
+}
+
+.file-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: rgba(100, 108, 255, 0.1);
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.file-banner .file-name {
+  font-weight: 600;
+  color: #646cff;
+}
+
+.file-banner .file-info {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.change-file-btn {
+  margin-left: auto;
+  background-color: transparent;
+  border: 1px solid #666;
+  color: #888;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.change-file-btn:hover {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+.preview-section {
+  margin-top: 24px;
+}
+
+.preview-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+.preview-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.preview-table th,
+.preview-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+  white-space: nowrap;
+}
+
+.preview-table th {
+  background-color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.preview-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.preview-note {
+  text-align: center;
+  color: #666;
+  font-size: 0.85rem;
+  margin: 12px 0 0 0;
+}
+
+@media (prefers-color-scheme: light) {
+  .file-banner {
+    background-color: rgba(100, 108, 255, 0.05);
+  }
+
+  .preview-table-wrapper {
+    border-color: #e2e8f0;
+  }
+
+  .preview-table th {
+    background-color: #f7fafc;
+  }
+
+  .preview-table th,
+  .preview-table td {
+    border-bottom-color: #e2e8f0;
+  }
+}

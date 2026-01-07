@@ -1,0 +1,202 @@
+.variance-report {
+  width: 100%;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.report-title h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.8rem;
+}
+
+.report-criteria {
+  color: #888;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.report-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.back-button {
+  background-color: transparent;
+  border: 1px solid #666;
+  color: #888;
+}
+
+.back-button:hover {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+.export-button {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.export-button:hover {
+  opacity: 0.9;
+  border-color: transparent;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.summary-card.highlight {
+  border-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.1);
+}
+
+.summary-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #646cff;
+  margin-bottom: 4px;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.no-variances {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.no-variances p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.no-variances .hint {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.variance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.variance-table th,
+.variance-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.variance-table th {
+  background-color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+
+.variance-table th.numeric,
+.variance-table td.numeric {
+  text-align: right;
+}
+
+.variance-table .row-num {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.variance-table .description {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variance-table tbody tr:hover {
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.variance-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.variance-dollar.negative,
+.variance-percent.negative {
+  color: #ef4444;
+}
+
+.variance-dollar.positive,
+.variance-percent.positive {
+  color: #10b981;
+}
+
+tr.unfavorable {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+tr.favorable {
+  background-color: rgba(16, 185, 129, 0.03);
+}
+
+@media (prefers-color-scheme: light) {
+  .summary-card {
+    background-color: #fff;
+    border-color: #e2e8f0;
+  }
+
+  .summary-card.highlight {
+    background-color: rgba(100, 108, 255, 0.05);
+  }
+
+  .no-variances {
+    background-color: #fff;
+    border-color: #e2e8f0;
+  }
+
+  .table-wrapper {
+    border-color: #e2e8f0;
+  }
+
+  .variance-table th {
+    background-color: #f7fafc;
+  }
+
+  .variance-table th,
+  .variance-table td {
+    border-bottom-color: #e2e8f0;
+  }
+}
