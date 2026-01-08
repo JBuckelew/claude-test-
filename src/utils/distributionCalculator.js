@@ -223,28 +223,37 @@ export function calculateDistribution(inputs) {
 
 /**
  * Extract P&L values from Excel data by searching for common line item names
+ * Works with T3 reports, operating statements, and standard P&L formats
  */
 export function extractPLValues(data, columnIndex) {
-  const { headers, rows } = data;
+  const { rows } = data;
 
-  // Common P&L line item patterns
+  // Common P&L / T3 line item patterns
   const patterns = {
     totalRevenue: [
       /^total\s*(rental\s*)?revenue$/i,
       /^total\s*income$/i,
       /^gross\s*(potential\s*)?rent$/i,
       /^effective\s*gross\s*income$/i,
-      /^egi$/i
+      /^egi$/i,
+      /^total\s*scheduled\s*rent$/i,
+      /^gross\s*scheduled\s*rent$/i,
+      /^total\s*gross\s*income$/i,
+      /^net\s*rental\s*income$/i
     ],
     totalExpenses: [
       /^total\s*(operating\s*)?expenses$/i,
       /^total\s*opex$/i,
-      /^operating\s*expenses$/i
+      /^operating\s*expenses$/i,
+      /^total\s*expenses$/i,
+      /^total\s*property\s*expenses$/i
     ],
     noi: [
       /^net\s*operating\s*income$/i,
       /^noi$/i,
-      /^income\s*from\s*operations$/i
+      /^income\s*from\s*operations$/i,
+      /^net\s*income\s*before\s*debt$/i,
+      /^cash\s*flow\s*before\s*debt$/i
     ]
   };
 
@@ -271,6 +280,142 @@ export function extractPLValues(data, columnIndex) {
   });
 
   return values;
+}
+
+/**
+ * Extract Balance Sheet values from Excel data
+ * Looks for AR, AP, Cash, and other balance sheet items
+ */
+export function extractBalanceSheetValues(data, columnIndex) {
+  const { rows } = data;
+
+  // Common Balance Sheet line item patterns
+  const patterns = {
+    // Cash & Bank Accounts
+    cash: [
+      /^cash$/i,
+      /^cash\s*(&|and)\s*cash\s*equivalents$/i,
+      /^operating\s*cash$/i,
+      /^bank\s*accounts?$/i,
+      /^checking$/i,
+      /^total\s*cash$/i,
+      /^cash\s*-\s*operating$/i,
+      /^petty\s*cash$/i
+    ],
+    // Accounts Receivable
+    accountsReceivable: [
+      /^accounts?\s*receivable$/i,
+      /^a\/?r$/i,
+      /^tenant\s*receivables?$/i,
+      /^rents?\s*receivable$/i,
+      /^total\s*(accounts?\s*)?receivables?$/i,
+      /^trade\s*receivables?$/i,
+      /^due\s*from\s*tenants?$/i,
+      /^tenant\s*a\/?r$/i
+    ],
+    // Accounts Payable
+    accountsPayable: [
+      /^accounts?\s*payable$/i,
+      /^a\/?p$/i,
+      /^trade\s*payables?$/i,
+      /^total\s*(accounts?\s*)?payables?$/i,
+      /^vendor\s*payables?$/i,
+      /^due\s*to\s*vendors?$/i
+    ],
+    // Accrued Expenses (often includes taxes, insurance owed)
+    accruedExpenses: [
+      /^accrued\s*expenses?$/i,
+      /^accrued\s*liabilities$/i,
+      /^other\s*accrued\s*liabilities$/i
+    ],
+    // Prepaid items
+    prepaidExpenses: [
+      /^prepaid\s*expenses?$/i,
+      /^prepaid\s*insurance$/i,
+      /^prepaid\s*taxes?$/i,
+      /^prepaids?$/i
+    ],
+    // Security Deposits (liability)
+    securityDeposits: [
+      /^security\s*deposits?$/i,
+      /^tenant\s*deposits?$/i,
+      /^deposits?\s*held$/i
+    ],
+    // Real Estate Tax related
+    taxesPayable: [
+      /^(real\s*estate\s*)?taxes?\s*payable$/i,
+      /^property\s*taxes?\s*payable$/i,
+      /^accrued\s*(property\s*)?taxes?$/i
+    ],
+    // Insurance related
+    insurancePayable: [
+      /^insurance\s*payable$/i,
+      /^accrued\s*insurance$/i
+    ]
+  };
+
+  const values = {
+    cash: null,
+    accountsReceivable: null,
+    accountsPayable: null,
+    accruedExpenses: null,
+    prepaidExpenses: null,
+    securityDeposits: null,
+    taxesPayable: null,
+    insurancePayable: null
+  };
+
+  // Search through rows for matching patterns
+  rows.forEach((row) => {
+    const description = String(row[0] || '').trim();
+
+    for (const [key, patternList] of Object.entries(patterns)) {
+      if (values[key] !== null) continue; // Already found
+
+      for (const pattern of patternList) {
+        if (pattern.test(description)) {
+          values[key] = parseNumber(row[columnIndex]);
+          break;
+        }
+      }
+    }
+  });
+
+  return values;
+}
+
+/**
+ * Auto-detect which columns contain numeric data (for column selection)
+ */
+export function detectNumericColumns(data) {
+  const { headers, rows } = data;
+  const numericCols = [];
+
+  headers.forEach((header, colIndex) => {
+    let numericCount = 0;
+    const sampleSize = Math.min(rows.length, 20);
+
+    for (let i = 0; i < sampleSize; i++) {
+      const val = rows[i][colIndex];
+      if (val !== null && val !== undefined && val !== '') {
+        const parsed = parseNumber(val);
+        if (parsed !== 0 || String(val).match(/^\$?0(\.00)?$/)) {
+          numericCount++;
+        }
+      }
+    }
+
+    // If more than 50% of sampled rows have numeric values, consider it numeric
+    if (numericCount > sampleSize * 0.5) {
+      numericCols.push({
+        index: colIndex,
+        header: header || `Column ${colIndex + 1}`,
+        sampleValue: rows[0] ? rows[0][colIndex] : null
+      });
+    }
+  });
+
+  return numericCols;
 }
 
 /**

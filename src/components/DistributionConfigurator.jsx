@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { parseNumber, extractPLValues } from '../utils/distributionCalculator';
+import * as XLSX from 'xlsx';
+import { parseNumber, extractPLValues, extractBalanceSheetValues } from '../utils/distributionCalculator';
 import './DistributionConfigurator.css';
 
 function DistributionConfigurator({ excelData, onCalculate, onBack }) {
@@ -36,18 +37,111 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
     minimumCashBalance: ''
   });
 
-  const [selectedColumn, setSelectedColumn] = useState('');
+  // T3/P&L file state
+  const [t3Data, setT3Data] = useState(excelData);
+  const [t3Column, setT3Column] = useState('');
 
-  // Auto-extract values from Excel when column is selected
-  const handleColumnSelect = (columnIndex) => {
-    setSelectedColumn(columnIndex);
-    if (columnIndex && excelData) {
-      const extracted = extractPLValues(excelData, parseInt(columnIndex));
+  // Balance Sheet file state (beginning period)
+  const [bsBeginningData, setBsBeginningData] = useState(null);
+  const [bsBeginningColumn, setBsBeginningColumn] = useState('');
+
+  // Balance Sheet file state (ending period)
+  const [bsEndingData, setBsEndingData] = useState(null);
+  const [bsEndingColumn, setBsEndingColumn] = useState('');
+
+  // Parse Excel file
+  const parseExcelFile = (file, callback) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+      const headers = jsonData[0] || [];
+      const rows = jsonData.slice(1).filter(row => row.some(cell => cell !== null && cell !== undefined && cell !== ''));
+
+      callback({
+        headers,
+        rows,
+        fileName: file.name,
+        sheetName
+      });
+    };
+    reader.readAsArrayBuffer(file);
+  };
+
+  // Handle T3/P&L file upload
+  const handleT3Upload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      parseExcelFile(file, (data) => {
+        setT3Data(data);
+        setT3Column('');
+      });
+    }
+  };
+
+  // Handle Balance Sheet Beginning upload
+  const handleBSBeginningUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      parseExcelFile(file, (data) => {
+        setBsBeginningData(data);
+        setBsBeginningColumn('');
+      });
+    }
+  };
+
+  // Handle Balance Sheet Ending upload
+  const handleBSEndingUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      parseExcelFile(file, (data) => {
+        setBsEndingData(data);
+        setBsEndingColumn('');
+      });
+    }
+  };
+
+  // Auto-extract T3/P&L values when column is selected
+  const handleT3ColumnSelect = (columnIndex) => {
+    setT3Column(columnIndex);
+    if (columnIndex && t3Data) {
+      const extracted = extractPLValues(t3Data, parseInt(columnIndex));
       setInputs(prev => ({
         ...prev,
         totalRevenue: extracted.totalRevenue || prev.totalRevenue,
         totalExpenses: extracted.totalExpenses || prev.totalExpenses,
         noi: extracted.noi || prev.noi
+      }));
+    }
+  };
+
+  // Auto-extract Balance Sheet Beginning values
+  const handleBSBeginningColumnSelect = (columnIndex) => {
+    setBsBeginningColumn(columnIndex);
+    if (columnIndex && bsBeginningData) {
+      const extracted = extractBalanceSheetValues(bsBeginningData, parseInt(columnIndex));
+      setInputs(prev => ({
+        ...prev,
+        beginningCash: extracted.cash || prev.beginningCash,
+        arBeginning: extracted.accountsReceivable || prev.arBeginning,
+        apBeginning: extracted.accountsPayable || prev.apBeginning
+      }));
+    }
+  };
+
+  // Auto-extract Balance Sheet Ending values
+  const handleBSEndingColumnSelect = (columnIndex) => {
+    setBsEndingColumn(columnIndex);
+    if (columnIndex && bsEndingData) {
+      const extracted = extractBalanceSheetValues(bsEndingData, parseInt(columnIndex));
+      setInputs(prev => ({
+        ...prev,
+        arEnding: extracted.accountsReceivable || prev.arEnding,
+        apEnding: extracted.accountsPayable || prev.apEnding
       }));
     }
   };
@@ -106,27 +200,103 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
           </div>
         </section>
 
+        {/* Document Upload Section */}
+        <section className="config-section">
+          <h3>Upload Documents</h3>
+          <p className="section-description">
+            Upload your T3/Operating Statement and Balance Sheets to auto-extract values
+          </p>
+
+          <div className="upload-grid">
+            {/* T3 / P&L Upload */}
+            <div className="upload-block">
+              <h4>T3 / Operating Statement</h4>
+              <p className="block-description">For NOI, Revenue, and Expenses</p>
+              <input
+                type="file"
+                accept=".xlsx,.xls"
+                onChange={handleT3Upload}
+                id="t3-upload"
+                className="file-input"
+              />
+              <label htmlFor="t3-upload" className="file-label">
+                {t3Data ? t3Data.fileName : 'Choose T3 File'}
+              </label>
+              {t3Data && (
+                <div className="column-select">
+                  <select value={t3Column} onChange={(e) => handleT3ColumnSelect(e.target.value)}>
+                    <option value="">Select value column...</option>
+                    {t3Data.headers.map((header, index) => (
+                      <option key={index} value={index}>
+                        {header || `Column ${index + 1}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            {/* Balance Sheet Beginning Upload */}
+            <div className="upload-block">
+              <h4>Balance Sheet - Beginning</h4>
+              <p className="block-description">Prior period for AR/AP starting balances</p>
+              <input
+                type="file"
+                accept=".xlsx,.xls"
+                onChange={handleBSBeginningUpload}
+                id="bs-beginning-upload"
+                className="file-input"
+              />
+              <label htmlFor="bs-beginning-upload" className="file-label">
+                {bsBeginningData ? bsBeginningData.fileName : 'Choose Balance Sheet'}
+              </label>
+              {bsBeginningData && (
+                <div className="column-select">
+                  <select value={bsBeginningColumn} onChange={(e) => handleBSBeginningColumnSelect(e.target.value)}>
+                    <option value="">Select value column...</option>
+                    {bsBeginningData.headers.map((header, index) => (
+                      <option key={index} value={index}>
+                        {header || `Column ${index + 1}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            {/* Balance Sheet Ending Upload */}
+            <div className="upload-block">
+              <h4>Balance Sheet - Ending</h4>
+              <p className="block-description">Current period for AR/AP ending balances</p>
+              <input
+                type="file"
+                accept=".xlsx,.xls"
+                onChange={handleBSEndingUpload}
+                id="bs-ending-upload"
+                className="file-input"
+              />
+              <label htmlFor="bs-ending-upload" className="file-label">
+                {bsEndingData ? bsEndingData.fileName : 'Choose Balance Sheet'}
+              </label>
+              {bsEndingData && (
+                <div className="column-select">
+                  <select value={bsEndingColumn} onChange={(e) => handleBSEndingColumnSelect(e.target.value)}>
+                    <option value="">Select value column...</option>
+                    {bsEndingData.headers.map((header, index) => (
+                      <option key={index} value={index}>
+                        {header || `Column ${index + 1}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* P&L Values Section */}
         <section className="config-section">
           <h3>P&L Values (Accrual Basis)</h3>
-
-          {excelData && (
-            <div className="column-selector-inline">
-              <label>Auto-extract from column:</label>
-              <select
-                value={selectedColumn}
-                onChange={(e) => handleColumnSelect(e.target.value)}
-              >
-                <option value="">-- Select Column --</option>
-                {excelData.headers.map((header, index) => (
-                  <option key={index} value={index}>
-                    {header || `Column ${index + 1}`}
-                  </option>
-                ))}
-              </select>
-              <span className="helper-text">Select a numeric column to auto-detect P&L line items</span>
-            </div>
-          )}
 
           <div className="input-toggle">
             <label className="toggle-label">
@@ -201,7 +371,7 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
               placeholder="$0"
               className="currency-input"
             />
-            <span className="helper-text">Cash on hand at start of period</span>
+            <span className="helper-text">Cash on hand at start of period (from Balance Sheet)</span>
           </div>
 
           <div className="adjustment-grid">
