@@ -116,6 +116,109 @@
   margin: 12px 0 0 0;
 }
 
+/* Feature Selector */
+.feature-selector {
+  text-align: center;
+}
+
+.feature-selector h2 {
+  color: #aaa;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: linear-gradient(145deg, rgba(100, 108, 255, 0.08), rgba(100, 108, 255, 0.02));
+  border: 1px solid rgba(100, 108, 255, 0.2);
+  border-radius: 16px;
+  padding: 32px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.feature-card:hover {
+  border-color: #646cff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(100, 108, 255, 0.2);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  color: #fff;
+  margin: 0 0 12px 0;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  color: #888;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Header with back button */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.nav-home-btn {
+  position: absolute;
+  left: 0;
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+.nav-home-btn:hover {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+/* Distribution flow */
+.distribution-flow {
+  width: 100%;
+}
+
+.optional-upload {
+  margin-bottom: 24px;
+}
+
+.upload-prompt {
+  text-align: center;
+}
+
+.upload-prompt p {
+  color: #888;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
 @media (prefers-color-scheme: light) {
   .file-banner {
     background-color: rgba(100, 108, 255, 0.05);
@@ -132,5 +235,23 @@
   .preview-table th,
   .preview-table td {
     border-bottom-color: #e2e8f0;
+  }
+
+  .feature-card {
+    background: linear-gradient(145deg, rgba(100, 108, 255, 0.06), rgba(100, 108, 255, 0.01));
+    border-color: rgba(100, 108, 255, 0.15);
+  }
+
+  .feature-card h3 {
+    color: #1a1a2e;
+  }
+
+  .feature-selector h2 {
+    color: #666;
+  }
+
+  .nav-home-btn {
+    border-color: #ddd;
+    color: #666;
   }
 }

@@ -1,0 +1,453 @@
+.distribution-report {
+  width: 100%;
+}
+
+/* Header */
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.header-info h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.header-info .property-name {
+  color: #646cff;
+  font-weight: 600;
+  margin-right: 16px;
+}
+
+.header-info .period {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.export-btn {
+  background: transparent;
+  border: 1px solid #646cff;
+  color: #646cff;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.export-btn:hover {
+  background: rgba(100, 108, 255, 0.1);
+}
+
+/* Hero result card */
+.result-hero {
+  background: linear-gradient(145deg, rgba(100, 108, 255, 0.15), rgba(100, 108, 255, 0.05));
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-label {
+  color: #888;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #22c55e;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+}
+
+.hero-subtext {
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.hero-metrics {
+  display: flex;
+  gap: 40px;
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-metric .metric-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.hero-metric .metric-label {
+  color: #888;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Confidence section */
+.confidence-section {
+  margin-bottom: 24px;
+}
+
+.confidence-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.confidence-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.confidence-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.confidence-item.good {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.confidence-item.warning {
+  background: rgba(234, 179, 8, 0.1);
+  color: #eab308;
+}
+
+.confidence-item.info {
+  background: rgba(100, 108, 255, 0.1);
+  color: #888;
+}
+
+.confidence-item .indicator {
+  font-weight: 600;
+}
+
+/* Waterfall chart */
+.waterfall-section {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.waterfall-section h3 {
+  margin: 0 0 20px 0;
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.waterfall-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.waterfall-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.waterfall-row.total {
+  border-top: 1px solid #444;
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+.waterfall-label {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.waterfall-row.total .waterfall-label {
+  font-weight: 600;
+  color: #fff;
+}
+
+.waterfall-bar-container {
+  height: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.waterfall-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.waterfall-bar.positive {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.waterfall-bar.negative {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.waterfall-bar.total {
+  background: linear-gradient(90deg, #646cff, #818cf8);
+}
+
+.waterfall-value {
+  text-align: right;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.waterfall-value.negative {
+  color: #ef4444;
+}
+
+/* Breakdown section */
+.breakdown-section {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.breakdown-section h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.breakdown-table {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.breakdown-category h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.breakdown-category.final {
+  border-top: 2px solid #444;
+  padding-top: 20px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.breakdown-row.subtotal {
+  border-top: 1px solid #333;
+  padding-top: 12px;
+  margin-top: 4px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.breakdown-row.total {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.breakdown-row span:last-child {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+}
+
+.breakdown-row .positive {
+  color: #22c55e;
+}
+
+.breakdown-row .negative {
+  color: #ef4444;
+}
+
+.breakdown-row .highlight {
+  color: #22c55e;
+  font-size: 1.3rem;
+}
+
+/* Metrics section */
+.metrics-section {
+  margin-bottom: 24px;
+}
+
+.metrics-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-card .metric-label {
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.metric-card .metric-value {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+}
+
+.metric-card .metric-desc {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Report actions */
+.report-actions {
+  display: flex;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.back-btn,
+.reset-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-btn:hover,
+.reset-btn:hover {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .result-hero {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .hero-value {
+    font-size: 2.2rem;
+  }
+
+  .hero-metrics {
+    gap: 24px;
+  }
+
+  .waterfall-row {
+    grid-template-columns: 120px 1fr 100px;
+  }
+
+  .waterfall-label {
+    font-size: 0.75rem;
+  }
+
+  .report-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* Light mode */
+@media (prefers-color-scheme: light) {
+  .header-info h2 {
+    color: #1a1a2e;
+  }
+
+  .result-hero {
+    background: linear-gradient(145deg, rgba(100, 108, 255, 0.1), rgba(100, 108, 255, 0.03));
+    border-color: rgba(100, 108, 255, 0.2);
+  }
+
+  .hero-metric .metric-value,
+  .breakdown-row.subtotal,
+  .breakdown-row.total,
+  .metric-card .metric-value {
+    color: #1a1a2e;
+  }
+
+  .waterfall-section {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .waterfall-row.total {
+    border-top-color: #ddd;
+  }
+
+  .waterfall-bar-container {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .breakdown-section,
+  .metric-card {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: #e2e8f0;
+  }
+
+  .breakdown-section h3 {
+    color: #1a1a2e;
+  }
+
+  .breakdown-row.subtotal {
+    border-top-color: #e2e8f0;
+  }
+
+  .breakdown-category.final {
+    border-top-color: #ddd;
+  }
+}
