@@ -200,18 +200,16 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
           </div>
         </section>
 
-        {/* Document Upload Section */}
+        {/* T3 / Operating Statement Upload Section */}
         <section className="config-section">
-          <h3>Upload Documents</h3>
+          <div className="section-tag">T3</div>
+          <h3>Operating Statement</h3>
           <p className="section-description">
-            Upload your T3/Operating Statement and Balance Sheets to auto-extract values
+            Upload your T3 or Operating Statement to extract NOI, Revenue, and Expenses
           </p>
 
-          <div className="upload-grid">
-            {/* T3 / P&L Upload */}
+          <div className="upload-single">
             <div className="upload-block">
-              <h4>T3 / Operating Statement</h4>
-              <p className="block-description">For NOI, Revenue, and Expenses</p>
               <input
                 type="file"
                 accept=".xlsx,.xls"
@@ -220,7 +218,7 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
                 className="file-input"
               />
               <label htmlFor="t3-upload" className="file-label">
-                {t3Data ? t3Data.fileName : 'Choose T3 File'}
+                {t3Data ? t3Data.fileName : 'Choose T3 / Operating Statement'}
               </label>
               {t3Data && (
                 <div className="column-select">
@@ -235,11 +233,22 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
                 </div>
               )}
             </div>
+          </div>
+        </section>
 
+        {/* Balance Sheets Upload Section */}
+        <section className="config-section">
+          <div className="section-tag">Balance Sheets</div>
+          <h3>AR/AP Balances</h3>
+          <p className="section-description">
+            Upload beginning and ending balance sheets to calculate AR/AP changes
+          </p>
+
+          <div className="upload-grid-two">
             {/* Balance Sheet Beginning Upload */}
             <div className="upload-block">
-              <h4>Balance Sheet - Beginning</h4>
-              <p className="block-description">Prior period for AR/AP starting balances</p>
+              <h4>Beginning Period</h4>
+              <p className="block-description">Prior quarter balance sheet</p>
               <input
                 type="file"
                 accept=".xlsx,.xls"
@@ -266,8 +275,8 @@ function DistributionConfigurator({ excelData, onCalculate, onBack }) {
 
             {/* Balance Sheet Ending Upload */}
             <div className="upload-block">
-              <h4>Balance Sheet - Ending</h4>
-              <p className="block-description">Current period for AR/AP ending balances</p>
+              <h4>Ending Period</h4>
+              <p className="block-description">Current quarter balance sheet</p>
               <input
                 type="file"
                 accept=".xlsx,.xls"

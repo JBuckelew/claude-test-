@@ -27,6 +27,20 @@
   margin: 0 0 20px 0;
 }
 
+/* Section tags */
+.section-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #646cff 0%, #7c83ff 100%);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
 /* Input grids */
 .input-grid {
   display: grid;
@@ -232,15 +246,19 @@
   opacity: 0.8;
 }
 
-/* Upload grid */
-.upload-grid {
+/* Upload layouts */
+.upload-single {
+  max-width: 400px;
+}
+
+.upload-grid-two {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
-@media (max-width: 900px) {
-  .upload-grid {
+@media (max-width: 600px) {
+  .upload-grid-two {
     grid-template-columns: 1fr;
   }
 }
