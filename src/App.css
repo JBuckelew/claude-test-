@@ -10,6 +10,36 @@
   margin-bottom: 2rem;
 }
 
+.dashboard-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.nav-tab {
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-tab:hover {
+  background: rgba(100, 108, 255, 0.1);
+  color: #646cff;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #646cff 0%, #9198ff 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(100, 108, 255, 0.3);
+}
+
 .dashboard-header h1 {
   font-size: 2.5rem;
   margin: 0 0 0.5rem 0;
