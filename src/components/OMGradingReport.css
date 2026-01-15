@@ -1,0 +1,538 @@
+.om-grading-report {
+  width: 100%;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.report-title h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.8rem;
+}
+
+.report-file {
+  color: #888;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.report-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.back-button {
+  background-color: transparent;
+  border: 1px solid #666;
+  color: #888;
+}
+
+.back-button:hover {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+.export-button {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.export-button:hover {
+  opacity: 0.9;
+  border-color: transparent;
+}
+
+/* Overall Grade Card */
+.overall-grade-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(100, 108, 255, 0.1) 0%, rgba(100, 108, 255, 0.05) 100%);
+  border: 2px solid rgba(100, 108, 255, 0.3);
+}
+
+.overall-grade-card.overall-grade-a {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border-color: #10b981;
+}
+
+.overall-grade-card.overall-grade-b {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.15) 0%, rgba(52, 211, 153, 0.05) 100%);
+  border-color: #34d399;
+}
+
+.overall-grade-card.overall-grade-c {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border-color: #f59e0b;
+}
+
+.overall-grade-card.overall-grade-f {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border-color: #ef4444;
+}
+
+.grade-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.overall-grade-a .grade-badge { background-color: #10b981; }
+.overall-grade-b .grade-badge { background-color: #34d399; }
+.overall-grade-c .grade-badge { background-color: #f59e0b; }
+.overall-grade-f .grade-badge { background-color: #ef4444; }
+
+.grade-letter {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.grade-details {
+  flex: 1;
+}
+
+.grade-status {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.overall-grade-a .grade-status { color: #10b981; }
+.overall-grade-b .grade-status { color: #34d399; }
+.overall-grade-c .grade-status { color: #f59e0b; }
+.overall-grade-f .grade-status { color: #ef4444; }
+
+.grade-stats {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+.stat-divider {
+  margin: 0 12px;
+  opacity: 0.5;
+}
+
+/* Summary Cards */
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.summary-card {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.summary-card.pass {
+  border-color: rgba(16, 185, 129, 0.4);
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.summary-card.fail {
+  border-color: rgba(239, 68, 68, 0.4);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.summary-card.missing {
+  border-color: rgba(107, 114, 128, 0.4);
+  background-color: rgba(107, 114, 128, 0.05);
+}
+
+.summary-card.total {
+  border-color: rgba(100, 108, 255, 0.4);
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.summary-card .summary-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.summary-card.pass .summary-value { color: #10b981; }
+.summary-card.fail .summary-value { color: #ef4444; }
+.summary-card.missing .summary-value { color: #6b7280; }
+.summary-card.total .summary-value { color: #646cff; }
+
+.summary-card .summary-label {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333;
+  color: #ccc;
+}
+
+/* Metrics Cards Grid */
+.metrics-section {
+  margin-bottom: 32px;
+}
+
+.metrics-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+
+.metric-card:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.metric-card.grade-pass {
+  border-left: 4px solid #10b981;
+}
+
+.metric-card.grade-conditional {
+  border-left: 4px solid #f59e0b;
+}
+
+.metric-card.grade-fail {
+  border-left: 4px solid #ef4444;
+}
+
+.metric-card.grade-missing {
+  border-left: 4px solid #6b7280;
+  opacity: 0.7;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.metric-label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.metric-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.metric-badge.grade-pass {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.metric-badge.grade-conditional {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.metric-badge.grade-fail {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.metric-badge.grade-missing {
+  background-color: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+
+.metric-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.metric-status {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.metric-status.grade-pass { color: #10b981; }
+.metric-status.grade-conditional { color: #f59e0b; }
+.metric-status.grade-fail { color: #ef4444; }
+.metric-status.grade-missing { color: #6b7280; }
+
+.metric-thresholds {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.threshold {
+  display: flex;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.threshold-label {
+  color: #666;
+}
+
+.threshold-value {
+  color: #aaa;
+}
+
+.metric-progress {
+  position: relative;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: visible;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #646cff 0%, #10b981 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-min-marker {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 14px;
+  background-color: #f59e0b;
+  border-radius: 1px;
+}
+
+/* Table Section */
+.table-section {
+  margin-bottom: 32px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.grading-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.grading-table th,
+.grading-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.grading-table th {
+  background-color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+
+.grading-table th.numeric,
+.grading-table td.numeric {
+  text-align: right;
+}
+
+.grading-table th.center,
+.grading-table td.center {
+  text-align: center;
+}
+
+.grading-table tbody tr:hover {
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.grading-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.grading-table tr.grade-pass {
+  background-color: rgba(16, 185, 129, 0.03);
+}
+
+.grading-table tr.grade-fail {
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.grading-table tr.grade-missing {
+  opacity: 0.6;
+}
+
+.grade-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.grade-pill.grade-pass {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.grade-pill.grade-conditional {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.grade-pill.grade-fail {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.grade-pill.grade-missing {
+  background-color: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+
+.status-cell.grade-pass { color: #10b981; }
+.status-cell.grade-conditional { color: #f59e0b; }
+.status-cell.grade-fail { color: #ef4444; }
+.status-cell.grade-missing { color: #6b7280; }
+
+.threshold-cell {
+  color: #888;
+}
+
+/* Investment Summary */
+.investment-summary {
+  margin-bottom: 32px;
+}
+
+.investment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.investment-item {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.investment-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.investment-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #646cff;
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  .overall-grade-card {
+    background: linear-gradient(135deg, rgba(100, 108, 255, 0.08) 0%, rgba(100, 108, 255, 0.02) 100%);
+  }
+
+  .grade-details .grade-stats {
+    color: #666;
+  }
+
+  .summary-card {
+    background-color: #fff;
+    border-color: #e2e8f0;
+  }
+
+  .metric-card {
+    background-color: #fff;
+    border-color: #e2e8f0;
+  }
+
+  .metric-value {
+    color: #1f2937;
+  }
+
+  .section-title {
+    color: #374151;
+    border-bottom-color: #e2e8f0;
+  }
+
+  .table-wrapper {
+    border-color: #e2e8f0;
+  }
+
+  .grading-table th {
+    background-color: #f7fafc;
+  }
+
+  .grading-table th,
+  .grading-table td {
+    border-bottom-color: #e2e8f0;
+  }
+
+  .investment-item {
+    background-color: #fff;
+    border-color: #e2e8f0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .report-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overall-grade-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .grade-details {
+    text-align: center;
+  }
+
+  .metrics-cards {
+    grid-template-columns: 1fr;
+  }
+}

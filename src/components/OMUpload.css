@@ -1,0 +1,162 @@
+.om-upload-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.om-upload {
+  border: 2px dashed #4a5568;
+  border-radius: 16px;
+  padding: 48px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.om-upload:hover {
+  border-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.05);
+}
+
+.om-upload.drag-over {
+  border-color: #646cff;
+  background-color: rgba(100, 108, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.om-upload .upload-icon {
+  color: #646cff;
+  margin-bottom: 20px;
+}
+
+.om-upload .upload-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #fff;
+}
+
+.om-upload .upload-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  color: #ccc;
+}
+
+.om-upload .upload-hint {
+  color: #888;
+  margin: 0 0 16px 0;
+}
+
+.om-upload .upload-formats {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+}
+
+.upload-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #ef4444;
+  font-size: 0.9rem;
+}
+
+.om-metrics-info {
+  margin-top: 32px;
+  padding: 24px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.om-metrics-info h4 {
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: rgba(100, 108, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: #646cff;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+  .om-upload {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: #d1d5db;
+  }
+
+  .om-upload:hover {
+    background-color: rgba(100, 108, 255, 0.05);
+    border-color: #646cff;
+  }
+
+  .om-upload .upload-title {
+    color: #1f2937;
+  }
+
+  .om-upload .upload-text {
+    color: #4b5563;
+  }
+
+  .om-metrics-info {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .metric-item {
+    background-color: rgba(100, 108, 255, 0.08);
+    color: #374151;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .om-upload {
+    padding: 32px 24px;
+  }
+
+  .om-upload .upload-title {
+    font-size: 1.25rem;
+  }
+}

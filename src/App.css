@@ -25,6 +25,53 @@
   font-size: 1.1rem;
 }
 
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 2rem;
+  padding: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #888;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  background-color: rgba(100, 108, 255, 0.1);
+  color: #aaa;
+}
+
+.tab-button.active {
+  background-color: #646cff;
+  color: #fff;
+}
+
+.tab-button.active:hover {
+  background-color: #5358e0;
+  color: #fff;
+}
+
+.tab-button svg {
+  flex-shrink: 0;
+}
+
 .dashboard-content {
   width: 100%;
 }
@@ -117,6 +164,20 @@
 }
 
 @media (prefers-color-scheme: light) {
+  .tab-navigation {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: #e2e8f0;
+  }
+
+  .tab-button {
+    color: #4b5563;
+  }
+
+  .tab-button:hover {
+    background-color: rgba(100, 108, 255, 0.08);
+    color: #374151;
+  }
+
   .file-banner {
     background-color: rgba(100, 108, 255, 0.05);
   }
