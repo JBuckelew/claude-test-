@@ -1,8 +1,95 @@
+/* App Container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation */
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+  border-bottom: 1px solid #2d2d5a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 28px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-tools {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 2px solid #3d3d6a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-tool-btn:hover {
+  border-color: #646cff;
+  background: rgba(100, 108, 255, 0.1);
+}
+
+.nav-tool-btn.active {
+  background: linear-gradient(135deg, #646cff 0%, #8b5cf6 100%);
+  border-color: transparent;
+}
+
+.nav-tool-btn .tool-icon {
+  font-size: 18px;
+}
+
+.nav-tool-btn .tool-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #a0a0c0;
+}
+
+.nav-tool-btn.active .tool-name {
+  color: #ffffff;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 24px;
+}
+
+/* Dashboard Styles */
 .dashboard {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .dashboard-header {
@@ -132,5 +219,29 @@
   .preview-table th,
   .preview-table td {
     border-bottom-color: #e2e8f0;
+  }
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+  .app-nav {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .nav-tools {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-tool-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 16px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.8rem;
   }
 }
