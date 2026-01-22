@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "agent": "node agent/index.js",
+    "agent:preview": "node agent/index.js --preview",
+    "agent:digest": "node agent/index.js --digest"
   },
   "dependencies": {
     "react": "^19.2.0",
