@@ -97,13 +97,14 @@ export default function HeroSection() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="inline-flex items-center gap-3 mb-8 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20"
+                    className="inline-flex items-center gap-4 mb-10 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-blue-500/10 border border-blue-400/30 shadow-lg shadow-blue-500/10"
                   >
-                    <span className="text-slate-300 text-sm font-medium tracking-wide">In Partnership with</span>
+                    <span className="text-white text-base font-medium">In Partnership with</span>
+                    <div className="w-px h-6 bg-white/30"></div>
                     <img
                       src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/f61f154d1_cre-daily-logo.png"
                       alt="CRE Daily"
-                      className="h-5 object-contain"
+                      className="h-8 object-contain"
                     />
                   </motion.div>
 
