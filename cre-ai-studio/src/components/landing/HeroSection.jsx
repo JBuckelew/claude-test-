@@ -101,7 +101,7 @@ export default function HeroSection() {
                   >
                     <span className="text-slate-300 text-sm font-medium tracking-wide">In Partnership with</span>
                     <img
-                      src="/cre-daily-logo.png"
+                      src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/f61f154d1_cre-daily-logo.png"
                       alt="CRE Daily"
                       className="h-5 object-contain"
                     />
