@@ -74,7 +74,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-900 py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-16">
         
         <style>{`
@@ -92,6 +92,21 @@ export default function HeroSection() {
 
                 {/* Left-Aligned Content */}
                 <div>
+                  {/* Partnership Badge */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    className="inline-flex items-center gap-3 mb-8 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20"
+                  >
+                    <span className="text-slate-300 text-sm font-medium tracking-wide">In Partnership with</span>
+                    <img
+                      src="/cre-daily-logo.png"
+                      alt="CRE Daily"
+                      className="h-5 object-contain"
+                    />
+                  </motion.div>
+
                   {/* Headline */}
                   <motion.h1
                     initial={{ opacity: 0, y: 20 }}
