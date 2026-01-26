@@ -16,53 +16,6 @@ import {
 // Logo URL for CRE Daily
 const CRE_DAILY_LOGO = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/f61f154d1_cre-daily-logo.png";
 
-// 5 Different Badge Design Options
-const BadgeDesign1 = () => (
-  // Design 1: Clean & Minimal - Simple white border with subtle glow
-  <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full border-2 border-white/30 bg-white/5 backdrop-blur-sm">
-    <span className="text-white text-base font-medium">In Partnership with</span>
-    <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-7 object-contain" />
-  </div>
-);
-
-const BadgeDesign2 = () => (
-  // Design 2: Golden Accent - Premium gold/amber styling
-  <div className="inline-flex items-center gap-4 px-6 py-3 rounded-lg bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-amber-500/20 border border-amber-400/40 shadow-lg shadow-amber-500/20">
-    <span className="text-amber-100 text-base font-semibold tracking-wide">In Partnership with</span>
-    <div className="w-px h-6 bg-amber-400/50"></div>
-    <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-8 object-contain" />
-  </div>
-);
-
-const BadgeDesign3 = () => (
-  // Design 3: Stacked Vertical - Logo on top, text below
-  <div className="inline-flex flex-col items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-b from-white/10 to-white/5 border border-white/20 backdrop-blur-sm">
-    <span className="text-slate-400 text-xs font-medium uppercase tracking-widest">In Partnership with</span>
-    <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-10 object-contain" />
-  </div>
-);
-
-const BadgeDesign4 = () => (
-  // Design 4: Bold & Modern - Strong gradient with vibrant colors
-  <div className="relative inline-flex items-center gap-4 px-7 py-4 rounded-xl overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-r from-blue-600/30 via-indigo-600/30 to-purple-600/30" />
-    <div className="absolute inset-0 border-2 border-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 rounded-xl" style={{WebkitMask: 'linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)', WebkitMaskComposite: 'xor', maskComposite: 'exclude', padding: '2px'}} />
-    <span className="relative text-white text-lg font-bold">In Partnership with</span>
-    <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="relative h-9 object-contain" />
-  </div>
-);
-
-const BadgeDesign5 = () => (
-  // Design 5: Sleek Tag - Minimal tag-style with accent line
-  <div className="inline-flex items-center">
-    <div className="w-1 h-10 bg-gradient-to-b from-blue-400 via-purple-400 to-pink-400 rounded-full mr-4"></div>
-    <div className="flex items-center gap-3">
-      <span className="text-slate-300 text-sm font-medium">In Partnership with</span>
-      <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-7 object-contain" />
-    </div>
-  </div>
-);
-
 export default function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -73,7 +26,6 @@ export default function HeroSection() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentWord, setCurrentWord] = useState(0);
-  const [selectedDesign, setSelectedDesign] = useState(1);
   const words = ["Skills", "Company", "Future"];
 
   React.useEffect(() => {
@@ -85,14 +37,14 @@ export default function HeroSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.first_name || !formData.last_name || !formData.email || !formData.company) {
       alert("Please fill in all fields");
       return;
     }
 
     setIsSubmitting(true);
-    
+
     try {
       // Save to database
       await base44.entities.ContactSignup.create({
@@ -102,7 +54,7 @@ export default function HeroSection() {
         company: formData.company,
         source: "hero_signup"
       });
-      
+
       // Download the AI Primer PDF
       const pdfUrl = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/ec97862b9_CREAIStudio-AIPrimer.pdf";
       const link = document.createElement('a');
@@ -111,7 +63,7 @@ export default function HeroSection() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      
+
       // Show success message
       alert("Success! Your free AI Primer guide is downloading now. Check your downloads folder.");
       setFormData({ first_name: "", last_name: "", email: "", company: "" });
@@ -125,16 +77,16 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="bg-slate-900 py-12 sm:py-16 lg:py-20">
+    <section className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-16">
-        
+
         <style>{`
           @keyframes scroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
           }
         `}</style>
-        
+
         <div className="flex flex-col items-start justify-start min-h-[70vh] py-10 sm:py-16">
           <div className="flex-1 flex items-center justify-start w-full">
             {/* Content Container - Left Aligned */}
@@ -143,39 +95,18 @@ export default function HeroSection() {
 
                 {/* Left-Aligned Content */}
                 <div>
-                  {/* Partnership Badge Design Preview */}
+                  {/* Partnership Badge - Design 5: Sleek Tag (Light Mode) */}
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="mb-10"
+                    className="inline-flex items-center mb-10"
                   >
-                    {/* Design Selector - Remove this after choosing */}
-                    <div className="mb-6 p-4 bg-slate-800/50 rounded-lg border border-slate-700">
-                      <p className="text-white text-sm mb-3 font-medium">Select a design (1-5):</p>
-                      <div className="flex gap-2">
-                        {[1, 2, 3, 4, 5].map((num) => (
-                          <button
-                            key={num}
-                            onClick={() => setSelectedDesign(num)}
-                            className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                              selectedDesign === num
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
-                            }`}
-                          >
-                            Design {num}
-                          </button>
-                        ))}
-                      </div>
+                    <div className="w-1 h-10 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-slate-600 text-sm font-medium">In Partnership with</span>
+                      <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-7 object-contain" />
                     </div>
-
-                    {/* Selected Badge Design */}
-                    {selectedDesign === 1 && <BadgeDesign1 />}
-                    {selectedDesign === 2 && <BadgeDesign2 />}
-                    {selectedDesign === 3 && <BadgeDesign3 />}
-                    {selectedDesign === 4 && <BadgeDesign4 />}
-                    {selectedDesign === 5 && <BadgeDesign5 />}
                   </motion.div>
 
                   {/* Headline */}
@@ -296,7 +227,7 @@ export default function HeroSection() {
                     </form>
                   </DialogContent>
                 </Dialog>
-                
+
               </div>
             </div>
           </div>
