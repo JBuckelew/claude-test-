@@ -105,7 +105,9 @@ export default function HeroSection() {
                     <div className="w-1 h-10 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
                     <div className="flex items-center gap-3">
                       <span className="text-slate-600 text-sm font-medium">In Partnership with</span>
-                      <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-7 object-contain" />
+                      <div className="bg-slate-900 px-3 py-1.5 rounded-md">
+                        <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-5 object-contain" />
+                      </div>
                     </div>
                   </motion.div>
 
