@@ -13,8 +13,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-// Logo URL for CRE Daily
+// Logo URLs
 const CRE_DAILY_LOGO = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/f61f154d1_cre-daily-logo.png";
+const CRE_AI_STUDIO_LOGO = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/68a7d83d574299e5af5ccbd3/c1f3820e0_background_removalTUFHX0U1djZvcTAjMSM2Y2FmMjhhNTNhMzRiYzBiNTFlMTQ3ZGQxNmEyZTRmMCMxMDI0IyNUUkFOU0ZPUk1BVElPTl9SRVFVRVNU.png";
 
 export default function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -104,7 +105,8 @@ export default function HeroSection() {
                   >
                     <div className="w-1 h-10 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
                     <div className="flex items-center gap-3">
-                      <span className="text-slate-600 text-sm font-medium">In Partnership with</span>
+                      <img src={CRE_AI_STUDIO_LOGO} alt="CRE AI Studio" className="h-8 object-contain" />
+                      <span className="text-slate-600 text-sm font-medium">in partnership with</span>
                       <div className="bg-slate-900 px-3 py-1.5 rounded-md">
                         <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-5 object-contain" />
                       </div>
