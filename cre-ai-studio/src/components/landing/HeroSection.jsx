@@ -96,19 +96,113 @@ export default function HeroSection() {
 
                 {/* Left-Aligned Content */}
                 <div>
-                  {/* Partnership Badge - Design 5: Sleek Tag (Light Mode) */}
+                  {/* Partnership Announcement Banner */}
+                  <style>{`
+                    @keyframes shimmer {
+                      0% { background-position: -200% center; }
+                      100% { background-position: 200% center; }
+                    }
+                    @keyframes glow-pulse {
+                      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.15), 0 0 40px rgba(168, 85, 247, 0.08); }
+                      50% { box-shadow: 0 0 30px rgba(99, 102, 241, 0.25), 0 0 60px rgba(168, 85, 247, 0.15); }
+                    }
+                    @keyframes border-flow {
+                      0% { background-position: 0% 50%; }
+                      50% { background-position: 100% 50%; }
+                      100% { background-position: 0% 50%; }
+                    }
+                    .partnership-banner {
+                      position: relative;
+                      border-radius: 16px;
+                      padding: 2px;
+                      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899, #6366f1);
+                      background-size: 300% 300%;
+                      animation: border-flow 6s ease infinite, glow-pulse 3s ease-in-out infinite;
+                    }
+                    .partnership-banner-inner {
+                      background: linear-gradient(135deg, #0f172a 0%, #1a1040 50%, #0f172a 100%);
+                      border-radius: 14px;
+                      padding: 28px 32px;
+                    }
+                    .brand-name-gradient {
+                      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+                      background-size: 200% auto;
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      background-clip: text;
+                      animation: shimmer 4s linear infinite;
+                    }
+                    .future-text {
+                      background: linear-gradient(90deg, #fbbf24, #f59e0b, #fbbf24);
+                      background-size: 200% auto;
+                      -webkit-background-clip: text;
+                      -webkit-text-fill-color: transparent;
+                      background-clip: text;
+                      animation: shimmer 3s linear infinite;
+                    }
+                    .connector-line {
+                      height: 2px;
+                      background: linear-gradient(90deg, transparent, #6366f1, #a855f7, #6366f1, transparent);
+                      animation: shimmer 3s linear infinite;
+                      background-size: 200% auto;
+                    }
+                  `}</style>
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="inline-flex items-center mb-10"
+                    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    className="mb-10 w-full max-w-2xl"
                   >
-                    <div className="w-1 h-12 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <img src={CRE_AI_STUDIO_LOGO} alt="CRE AI Studio" className="h-8 object-contain" />
-                      <span className="text-slate-300 text-sm font-medium">and</span>
-                      <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-6 object-contain" />
-                      <span className="text-slate-300 text-sm font-medium">Partnered Together to Take the CRE Industry into the Future</span>
+                    <div className="partnership-banner">
+                      <div className="partnership-banner-inner">
+                        {/* Logos Row */}
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginBottom: '20px', flexWrap: 'wrap' }}>
+                          <motion.img
+                            src={CRE_AI_STUDIO_LOGO}
+                            alt="CRE AI Studio"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                            style={{ height: '56px', objectFit: 'contain' }}
+                          />
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 0.5, delay: 0.6 }}
+                            style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+                          >
+                            <div className="connector-line" style={{ width: '32px' }}></div>
+                            <span style={{ color: '#a5b4fc', fontSize: '20px', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase' }}>×</span>
+                            <div className="connector-line" style={{ width: '32px' }}></div>
+                          </motion.div>
+                          <motion.img
+                            src={CRE_DAILY_LOGO}
+                            alt="CRE Daily"
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                            style={{ height: '48px', objectFit: 'contain' }}
+                          />
+                        </div>
+
+                        {/* Announcement Text */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.6, delay: 0.5 }}
+                          style={{ textAlign: 'center', lineHeight: '1.5' }}
+                        >
+                          <p style={{ fontSize: '18px', fontWeight: '600', margin: 0 }}>
+                            <span className="brand-name-gradient" style={{ fontSize: '20px', fontWeight: '800' }}>CRE AI Studio</span>
+                            <span style={{ color: '#cbd5e1' }}> and </span>
+                            <span className="brand-name-gradient" style={{ fontSize: '20px', fontWeight: '800' }}>CRE Daily</span>
+                          </p>
+                          <p style={{ color: '#94a3b8', fontSize: '15px', fontWeight: '500', margin: '6px 0 0 0', letterSpacing: '0.02em' }}>
+                            Partnered Together to Take the CRE Industry into the{' '}
+                            <span className="future-text" style={{ fontWeight: '800', fontSize: '16px' }}>Future</span>
+                          </p>
+                        </motion.div>
+                      </div>
                     </div>
                   </motion.div>
 
