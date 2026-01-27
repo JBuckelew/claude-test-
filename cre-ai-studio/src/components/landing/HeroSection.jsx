@@ -78,7 +78,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20">
+    <section className="bg-slate-900 py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-16">
 
         <style>{`
@@ -103,13 +103,12 @@ export default function HeroSection() {
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     className="inline-flex items-center mb-10"
                   >
-                    <div className="w-1 h-10 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
-                    <div className="flex items-center gap-3">
+                    <div className="w-1 h-12 bg-gradient-to-b from-blue-500 via-purple-500 to-pink-500 rounded-full mr-4"></div>
+                    <div className="flex flex-wrap items-center gap-2">
                       <img src={CRE_AI_STUDIO_LOGO} alt="CRE AI Studio" className="h-8 object-contain" />
-                      <span className="text-slate-600 text-sm font-medium">in partnership with</span>
-                      <div className="bg-slate-900 px-3 py-1.5 rounded-md">
-                        <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-5 object-contain" />
-                      </div>
+                      <span className="text-slate-300 text-sm font-medium">and</span>
+                      <img src={CRE_DAILY_LOGO} alt="CRE Daily" className="h-6 object-contain" />
+                      <span className="text-slate-300 text-sm font-medium">Partnered Together to Take the CRE Industry into the Future</span>
                     </div>
                   </motion.div>
 
