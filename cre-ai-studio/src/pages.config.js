@@ -1,4 +1,5 @@
 import Admin from './pages/Admin';
+import AffiliateSignup from './pages/AffiliateSignup';
 import Articles from './pages/Articles';
 import BlackFridayPayment from './pages/BlackFridayPayment';
 import cookiePolicy from './pages/Cookie-Policy';
@@ -15,6 +16,7 @@ import __Layout from './Layout.jsx';
 
 export const PAGES = {
     "Admin": Admin,
+    "AffiliateSignup": AffiliateSignup,
     "Articles": Articles,
     "BlackFridayPayment": BlackFridayPayment,
     "Cookie-Policy": cookiePolicy,
